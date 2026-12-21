@@ -1,0 +1,13 @@
+# 秘密情報
+.env
+.env.*
+secrets/
+
+# ツール・OS が作るファイル
+__pycache__/
+*.log
+.vscode/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store
