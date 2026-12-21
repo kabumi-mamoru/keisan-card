@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ブラウザで れんしゅうできる、しょうがく 1・2ねんせいの けいさんカード">
+<title>けいさんカード</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<noscript>JavaScript を ゆうこうに してください。</noscript>
+
+<main id="select" hidden>
+  <h1>けいさんカード</h1>
+  <form id="select-form" autocomplete="off">
+    <fieldset>
+      <legend>カードを えらぶ</legend>
+      <div class="kinds">
+        <label class="choice add"><input type="radio" name="kind" value="add-easy" checked><span><b>たしざん</b>くりあがり なし</span></label>
+        <label class="choice add"><input type="radio" name="kind" value="add-carry"><span><b>たしざん</b>くりあがり あり</span></label>
+        <label class="choice sub"><input type="radio" name="kind" value="sub-easy"><span><b>ひきざん</b>くりさがり なし</span></label>
+        <label class="choice sub"><input type="radio" name="kind" value="sub-borrow"><span><b>ひきざん</b>くりさがり あり</span></label>
+        <label class="choice mul"><input type="radio" name="kind" value="mul"><span><b>かけざん</b>くく</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset id="dan-field" hidden>
+      <legend>だん</legend>
+      <div id="dans" class="chips">
+        <label class="choice mul"><input type="radio" name="dan" value="all" checked><span>ぜんぶ</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>ならびかた</legend>
+      <div class="chips">
+        <label class="choice"><input type="radio" name="order" value="random" checked><span>ばらばら</span></label>
+        <label class="choice"><input type="radio" name="order" value="ordered"><span>じゅんばん</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><label for="count">もんだいの かず</label></legend>
+      <div class="count-row">
+        <button type="button" id="count-minus" aria-label="1つ へらす">−</button>
+        <input id="count" type="text" inputmode="numeric" maxlength="3" aria-describedby="count-help">
+        <button type="button" id="count-plus" aria-label="1つ ふやす">+</button>
+        <button type="button" id="count-all">ぜんぶ</button>
+      </div>
+      <p id="count-help" class="help" aria-live="polite"></p>
+    </fieldset>
+
+    <label class="sound"><input type="checkbox" id="sound" checked> おとを ならす</label>
+    <button type="submit" id="start" class="primary">はじめる</button>
+  </form>
+</main>
+
+<main id="practice" hidden>
+  <div class="bar">
+    <p>のこり <b id="remaining"></b> まい</p>
+    <button type="button" id="quit">やめる</button>
+  </div>
+  <button type="button" id="card" class="card">
+    <span id="card-content" aria-live="polite"><span id="formula"></span><span id="answer"></span></span>
+    <span id="misses" class="misses"></span>
+  </button>
+  <p id="hint" class="help"></p>
+  <div class="judge">
+    <button type="button" id="wrong" class="wrong"><span aria-hidden="true">×</span>まちがっていた</button>
+    <button type="button" id="right" class="right"><span aria-hidden="true">○</span>あっていた</button>
+  </div>
+</main>
+
+<main id="lock" hidden>
+  <h1 id="lock-title" tabindex="-1">おとなの ひとを よんでね</h1>
+  <p id="lock-reason">おなじ もんだいを 3かい まちがえたよ</p>
+  <p id="lock-formula" class="lock-formula"></p>
+  <form id="lock-form" autocomplete="off">
+    <label for="code">おとなの ばんごう(4けた)</label>
+    <input id="code" class="code" type="text" inputmode="numeric" maxlength="4" aria-describedby="lock-error">
+    <p id="lock-error" class="help error" aria-live="assertive"></p>
+    <button type="submit" class="primary">すすむ</button>
+  </form>
+</main>
+
+<main id="result" hidden>
+  <h1 id="result-title" tabindex="-1">おわり! よく がんばったね</h1>
+  <p class="score"><b id="result-count"></b> まい <b id="result-time"></b></p>
+  <section id="stopped-section">
+    <h2>3かい まちがえた カード</h2>
+    <ul id="stopped-list"></ul>
+  </section>
+  <section id="missed-section">
+    <h2>まちがえた カード</h2>
+    <ul id="missed-list"></ul>
+  </section>
+  <div class="result-actions">
+    <button type="button" id="again" class="primary">おなじカードで もういっかい</button>
+    <button type="button" id="back">カードを えらぶ</button>
+  </div>
+</main>
+</body>
+</html>
